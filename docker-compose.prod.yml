@@ -1,0 +1,25 @@
+services:
+  security-patrol:
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8787
+      - BOT_API_KEY=${BOT_API_KEY:?Set BOT_API_KEY in .env}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  telegram-bot:
+    build: .
+    profiles: ["bot"]
+    command: ["node", "telegram-bot.js"]
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHANNEL_ID=${TELEGRAM_CHANNEL_ID}
+      - BOT_API_KEY=${BOT_API_KEY:?Set BOT_API_KEY in .env}
+      - APP_URL=http://security-patrol:8787
+    depends_on:
+      - security-patrol
+    restart: unless-stopped

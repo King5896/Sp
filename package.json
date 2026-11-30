@@ -1,0 +1,1 @@
+{"description":"Deployable SECURITY PATROL Officer Management system for private network use","engines":{"node":">=18"},"main":"server.js","name":"security-patrol-officer-management","private":true,"scripts":{"start":"node server.js","bot":"node telegram-bot.js"},"version":"1.1.0"}
